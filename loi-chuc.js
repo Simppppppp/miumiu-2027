@@ -55,7 +55,7 @@ const THIEP = {
 
   // ----- Trang 3: ba bao lì xì -----
   //  Chỉ được chọn một bao. Chọn xong, hai bao còn lại lật ra cho xem bên trong.
-  //  Vị trí ba lời nhắn được xáo ngẫu nhiên. Máy nào chọn rồi thì mở lại vẫn giữ bao đã chọn.
+  //  Vị trí ba lời nhắn được xáo ngẫu nhiên. Tải lại trang thì ba bao úp lại, chọn lại từ đầu.
   liXi: {
     tieuDe: `Lì xì đầu năm`,
     goiY:   `Chọn một bao đi cậu`,

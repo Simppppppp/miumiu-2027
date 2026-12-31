@@ -533,11 +533,9 @@ function build() {
   // 3. lì xì: chỉ được chọn một bao, chọn xong hai bao kia lật ra
   var lx = T.liXi || {}, notes = list(lx.loiNhan).slice(0, 3);
   if (notes.length) {
-    var labels = ['Lộc', 'Phúc', 'An'], key = 'lixi2027:' + notes.join('|').length + ':' + notes.join('|').slice(-24), saved = null;
-    try { if (/[?&]lai\b/.test(location.search)) localStorage.removeItem(key); saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+    var labels = ['Lộc', 'Phúc', 'An'];
     var order = notes.map(function (_, k) { return k; });
-    if (saved && Array.isArray(saved.order) && saved.order.length === notes.length) order = saved.order;
-    else for (i = order.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0, tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+    for (i = order.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0, tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
     inn = panel(lx.tieuDe);
     var lxInn = inn, hintP = el('p', '', str(lx.goiY));
     hintP.style.cssText = 'font-style:italic;margin-bottom:14px;font-size:16px';
@@ -567,7 +565,6 @@ function build() {
         '<text x="50" y="130" text-anchor="middle" font-family="Playfair Display,serif" font-weight="700" font-size="10" letter-spacing="2" fill="#f1c55a" opacity=".85">2027</text></svg>';
       b.addEventListener('click', function () {
         if (picked >= 0) return; picked = k;
-        try { localStorage.setItem(key, JSON.stringify({ order: order, pick: k })); } catch (e) {}
         b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
         setTimeout(function () {
           setText($('#noteP'), notes[ni]); $('#modal').classList.add('on');
@@ -583,7 +580,6 @@ function build() {
       row.appendChild(b);
     });
     inn.appendChild(row); inn.appendChild(tipP);
-    if (saved && saved.pick >= 0 && saved.pick < notes.length && order === saved.order) { picked = saved.pick; reveal(true); }
   }
 
   // 4. lời kết

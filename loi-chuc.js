@@ -53,14 +53,20 @@ const THIEP = {
     ],
   },
 
-  // ----- Trang 3: ba bao lì xì (mỗi bao một lời nhắn, thứ tự được xáo ngẫu nhiên) -----
+  // ----- Trang 3: ba bao lì xì -----
+  //  Chỉ được chọn một bao. Chọn xong, hai bao còn lại lật ra cho xem bên trong.
+  //  Vị trí ba lời nhắn được xáo ngẫu nhiên. Máy nào chọn rồi thì mở lại vẫn giữ bao đã chọn.
   liXi: {
     tieuDe: `Lì xì đầu năm`,
     goiY:   `Chọn một bao đi cậu`,
+    luuY:   `Chỉ được chọn một bao thôi nha`,
+    sauKhiChon: ``,                       // câu hiện phía trên sau khi đã chọn, để trống cũng được
+    nhanCuaCau: `bao của cậu`,
+    nhanBoLo:   `bao cậu chưa chọn`,
     loiNhan: [
-      `Phiếu một buổi trà sữa, tớ bao. Dùng lúc nào cũng được.`,
-      `Phiếu một lần cậu giận mà tớ xin lỗi trước, khỏi cần biết ai sai.`,
-      `Phiếu một buổi đi chơi. Cậu chọn chỗ, phần còn lại tớ lo.`,
+      `Cậu đã nhận được thật nhiều sức khỏe và bình an, cùng 1 cốc trà sữa tuyệt vời từ người đẹp trai nhất thế giới`,
+      `Cậu đã nhận được thật nhiều hạnh phúc và sự nghiệp, cùng 1 nồi lẩu do người đẹp trai nhất thế giới dẫn điiii`,
+      `Cậu đã nhận được thật nhiều tình yêu và nụ hôn, cùng 1 bữa tiệc buffet do người đẹp trai nhất thế giới dẫn điii`,
     ],
   },
 

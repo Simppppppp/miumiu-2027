@@ -27,8 +27,9 @@ const THIEP = {
   loiMoDau: {
     tieuDe: `Gửi MiuMiu của tớ`,
     doan: [
-      `Thế là hết năm 2026 rồi đó cậu.`,
-      `Tớ không giỏi nói mấy câu hoa mỹ, nên tớ làm cái thiệp này. Mấy điều tớ muốn nói cứ nằm ở đây, lúc nào cậu muốn thì mở ra xem lại.`,
+      `Vậy là một năm mới rồi đóoooo, chúng mình lại đón cùng nhau thêm một cái Tết nữa hihi.`,
+      `Cũng là cái Tết thứ 4 cùng với nhau rồi nhỉ.`,
+      `Tuy có nhiều chuyện xảy ra trong năm nay, nhưng mà chúng mình cuối cùng vẫn ở bên nhau để đón Tết cùng nhau nèeeee.`,
     ],
   },
 

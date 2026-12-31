@@ -142,6 +142,7 @@ body.in .page.on{pointer-events:auto}
   -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .panel-in{width:100%;padding:28px 24px 26px;overflow-y:auto;overscroll-behavior:contain;text-align:center;scrollbar-width:none}
 .panel-in::-webkit-scrollbar{display:none}
+.panel-in.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
 .panel h2{margin:0;font-family:var(--script);font-weight:700;font-size:clamp(30px,8.6vw,40px);line-height:1.2;padding:0 .12em .06em}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 18px;color:var(--gold);font-size:12px}
 .orn::before,.orn::after{content:'';height:1px;width:64px;background:linear-gradient(90deg,transparent,var(--gold-deep))}
@@ -471,8 +472,10 @@ function panel(title) {
   var pg = el('section', 'page'), pn = el('div', 'panel'), inn = el('div', 'panel-in');
   if (str(title)) { inn.appendChild(el('h2', 'gold', title)); inn.appendChild(el('div', 'orn', '✦')); }
   pn.appendChild(inn); pg.appendChild(pn); pager.appendChild(pg); pages.push(pg);
+  inn.addEventListener('scroll', function () { fade(inn); }, { passive: true });
   return inn;
 }
+function fade(inn) { inn.classList.toggle('more', inn.scrollHeight - inn.scrollTop - inn.clientHeight > 10); }
 function paras(inn, arr) {
   var box = el('div', 'txt');
   list(arr).forEach(function (t) { box.appendChild(el('p', '', t)); });
@@ -498,7 +501,7 @@ function build() {
     var run = function () {
       if (started) return; started = true;
       finish(); box.style.minHeight = box.offsetHeight + 'px'; box.textContent = ''; done = false;
-      var li = 0;
+      var li = 0, base = Math.max(9, Math.min(42, 24000 / lines.join('').length));
       (function nextLine() {
         if (li >= lines.length) { done = true; return; }
         var p = el('p', 'wl typing'), chars = Array.from(str(lines[li])), ci = 0, node = document.createTextNode('');
@@ -508,9 +511,10 @@ function build() {
             var ch = chars[ci++];
             if (ch === '\n') { p.appendChild(document.createElement('br')); node = document.createTextNode(''); p.appendChild(node); }
             else node.data += ch;
-            scroller.scrollTop = scroller.scrollHeight;
-            timer = setTimeout(tick, /[.,!?…]/.test(ch) ? 260 : 42);
-          } else { p.classList.remove('typing'); li++; timer = setTimeout(nextLine, 420); }
+            var over = p.offsetTop + p.offsetHeight + 34 - scroller.clientHeight;
+            if (over > scroller.scrollTop) scroller.scrollTop = over;
+            timer = setTimeout(tick, /[.,!?…]/.test(ch) ? Math.min(260, base * 5) : base);
+          } else { p.classList.remove('typing'); li++; timer = setTimeout(nextLine, Math.min(420, base * 9)); }
         })();
       })();
     };
@@ -581,6 +585,7 @@ function go(i) {
   cur = i; paint();
   FW.mode(cur === 0 ? 'show' : 'calm');
   if (onShow[cur]) onShow[cur]();
+  var pin = $('.panel-in', pages[cur]); if (pin) { fade(pin); setTimeout(function () { fade(pin); }, 700); }
 }
 $('#prev').addEventListener('click', function () { go(cur - 1); });
 $('#next').addEventListener('click', function () { go(cur + 1); });

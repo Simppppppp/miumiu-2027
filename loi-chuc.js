@@ -77,8 +77,7 @@ const THIEP = {
       `Cảm ơn cậu vì đã ở cạnh tớ suốt năm qua.`,
       `Sang năm mình lại đón giao thừa cùng nhau nữa nhé.`,
     ],
-    kyTen: `Thương cậu,
-Tớ`,
+    kyTen: `Yêuuuu cậu rất rất nhiềuuu`,
   },
 
 };
